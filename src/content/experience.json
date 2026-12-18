@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "start": "2026-02",
+      "period": "Feb – Jun 2026",
+      "title": "IT Support Intern",
+      "organization": "Department of Health (DOH) Treatment and Rehabilitation Center, Jagobiao, Mandaue, Cebu",
+      "summary": "An IT support internship: installation, troubleshooting, and maintenance of equipment and the local network.",
+      "points": [
+        "Windows installation and troubleshooting",
+        "Computer hardware maintenance",
+        "Printer installation and troubleshooting",
+        "LAN and network cable management",
+        "CCTV installation",
+        "PC maintenance and optimization",
+        "Basic server room and IT infrastructure support"
+      ]
+    },
+    {
+      "start": "",
+      "period": "Independent",
+      "title": "Full-stack and automation projects",
+      "organization": "Self-directed project work",
+      "summary": "Application projects across enrollment, landing pages, event matching, and AI automation.",
+      "points": [
+        "CTU Daanbantayan Enrollment System",
+        "ELU Landing Page Builder",
+        "ClashPoint",
+        "Snacktoon",
+        "AI chatbots, workflow automation, and API integrations"
+      ]
+    }
+  ]
+}

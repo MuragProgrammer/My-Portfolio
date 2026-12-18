@@ -1,0 +1,33 @@
+---
+import { journey, sortJourney } from "@/data/experience"
+
+// Oldest at the top, latest at the bottom, whatever order the data is in.
+const entries = sortJourney(journey)
+---
+
+<section id="experience" class="section shell" aria-labelledby="experience-title">
+  <div class="section__head">
+    <h2 id="experience-title" class="section__title">Experience</h2>
+  </div>
+  <ol class="timeline">
+    {
+      entries.map((item) => (
+        <li class="timeline__item reveal">
+          <p class="timeline__period">{item.period}</p>
+          <div class="timeline__body">
+            <h3 class="timeline__title">{item.title}</h3>
+            {item.organization && <p class="timeline__org">{item.organization}</p>}
+            <p class="timeline__summary">{item.summary}</p>
+            {item.points.length > 0 && (
+              <ul class="timeline__points">
+                {item.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

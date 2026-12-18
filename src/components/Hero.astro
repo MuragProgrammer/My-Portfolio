@@ -1,0 +1,108 @@
+---
+import NetworkPoster from "@/components/NetworkPoster.astro"
+import { profile } from "@/data/profile"
+import { hero } from "@/data/site"
+import { stack } from "@/data/stack"
+import { getPosterData } from "@/lib/poster"
+
+const poster = getPosterData()
+const phrases = hero.typedPhrases.filter(Boolean)
+// "a, b, c, and d" for screen readers, which skip the typing animation.
+const spokenList =
+  phrases.length < 2 ? (phrases[0] ?? "") : `${phrases.slice(0, -1).join(", ")}, and ${phrases[phrases.length - 1]}`
+const START = 2
+const layers = stack.map((layer) => ({
+  id: layer.id,
+  short: layer.short,
+  title: layer.title,
+  summary: layer.summary,
+  tools: layer.tools.map((tool) => tool.name).join(" / "),
+}))
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="shell hero__inner">
+    <div class="hero__copy">
+      <p class="status">
+        <span class="status__dot" aria-hidden="true"></span>
+        {profile.availability}
+      </p>
+      <h1 id="hero-title" class="hero__name">{profile.name}</h1>
+      <p class="hero__role">{hero.tagline}</p>
+      <p class="typeline" data-typeline data-phrases={JSON.stringify(phrases)}>
+        <span class="sr-only">I build {spokenList}.</span>
+        <span aria-hidden="true"
+          >I build <span class="typeline__word" data-typeline-word>{phrases[0]}</span><span class="typeline__caret"
+          ></span></span
+        >
+      </p>
+      <p class="hero__lead">
+        {hero.lead}
+        {profile.location && ` Based in ${profile.location}.`}
+      </p>
+      <div class="hero__actions">
+        <a href="#projects" class="btn btn--accent">See my projects</a>
+        {
+          profile.email ? (
+            <a href={`mailto:${profile.email}`} class="btn btn--line">
+              Email me
+            </a>
+          ) : (
+            <a href="#contact" class="btn btn--line">
+              Contact me
+            </a>
+          )
+        }
+      </div>
+    </div>
+    <div class="hero__visual">
+      <figure class="net" data-net data-start={START}>
+        <div class="net__stage">
+          <NetworkPoster data={poster} />
+          <canvas class="net__canvas" aria-hidden="true"></canvas>
+          <div class="net__labels" role="group" aria-label="Skill layers">
+            {
+              layers.map((layer, index) => (
+                <span
+                  class="net__anchor"
+                  style={`transform:translate3d(${poster.labels[index].x}%,${poster.labels[index].y}%,0)`}
+                  data-x={poster.labels[index].x}
+                  data-y={poster.labels[index].y}
+                >
+                  <button
+                    type="button"
+                    class:list={["net__label", index === START && "is-active"]}
+                    aria-pressed={index === START ? "true" : "false"}
+                    data-layer={index}
+                  >
+                    {layer.short}
+                  </button>
+                </span>
+              ))
+            }
+          </div>
+          <p class="net__readout" aria-hidden="true" data-net-readout></p>
+        </div>
+        <!-- All five panels share one grid cell, so the box is always as tall
+             as the longest one and switching layers never moves the page. -->
+        <figcaption class="net__panel">
+          {
+            layers.map((layer, index) => (
+              <div
+                class:list={["net__info", index === START && "is-on"]}
+                aria-hidden={index === START ? "false" : "true"}
+                data-info={layer.title + ". " + layer.summary}
+              >
+                <p class="net__title">{layer.title}</p>
+                <p class="net__summary">{layer.summary}</p>
+                <p class="net__tools">{layer.tools}</p>
+              </div>
+            ))
+          }
+        </figcaption>
+        <p class="sr-only" aria-live="polite" data-net-live></p>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import { sections } from "@/data/site"
+import { stack } from "@/data/stack"
+
+// AI leads this section; the rest keep their system order.
+const ordered = [...stack].sort((a, b) => Number(b.id === "automation") - Number(a.id === "automation"))
+---
+
+<section id="skills" class="section shell" aria-labelledby="skills-title">
+  <div class="section__head">
+    <h2 id="skills-title" class="section__title">Skills</h2>
+    <p class="section__intro">{sections.skillsIntro}</p>
+  </div>
+  <div class="skills">
+    {
+      ordered.map((layer) => (
+        <article class:list={["card skills__card reveal", layer.id === "automation" && "skills__card--ai"]} data-tilt>
+          <div class="card__inner">
+            <h3 class="skills__title">{layer.title}</h3>
+            <p class="skills__summary">{layer.summary}</p>
+            <ul class="skills__tools">
+              {layer.tools.map((tool) => (
+                <li>
+                  <span class="skills__name">{tool.name}</span>
+                  <span class="skills__note">{tool.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

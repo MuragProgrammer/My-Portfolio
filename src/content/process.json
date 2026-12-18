@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "title": "Discover",
+      "body": "Understand the business problem and requirements."
+    },
+    {
+      "title": "Architect",
+      "body": "Plan the technical structure and user experience."
+    },
+    {
+      "title": "Design",
+      "body": "Create the visual direction and interface."
+    },
+    {
+      "title": "Develop",
+      "body": "Implement frontend, backend, and integrations."
+    },
+    {
+      "title": "Refine",
+      "body": "Test, optimize, and improve."
+    },
+    {
+      "title": "Deliver",
+      "body": "Deploy and document the completed solution."
+    }
+  ]
+}

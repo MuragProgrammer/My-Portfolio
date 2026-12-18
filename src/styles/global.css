@@ -1,0 +1,1987 @@
+/* ------------------------------------------------------------------
+   Tokens — deep-navy AI theme
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #070d18;
+  --bg-2: #0b1424;
+  --surface: #0f1a2e;
+  --surface-2: #14223a;
+  --line: #1f2e48;
+  --line-2: #2b3d5c;
+  --text: #e9eef6;
+  --muted: #9aabc2;
+  --marigold: #f5b942;
+  --marigold-soft: rgb(245 185 66 / 0.14);
+  --signal: #5ee6d0;
+  --danger: #ff8a7a;
+
+  --ff-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --ff-body: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --ff-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  --shell: 1200px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --section-space: clamp(72px, 10vw, 128px);
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--marigold);
+  color: var(--bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.shell {
+  width: 100%;
+  max-width: calc(var(--shell) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--marigold);
+  color: var(--bg);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font: 600 16px/1 var(--ff-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.btn--small {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.btn--accent,
+.btn--solid {
+  background: var(--marigold);
+  color: #0b1220;
+}
+
+.btn--accent:hover,
+.btn--solid:hover {
+  background: #f8c968;
+  box-shadow: 0 0 0 6px var(--marigold-soft);
+}
+
+.btn--line {
+  border-color: var(--line-2);
+  color: var(--text);
+  background: rgb(255 255 255 / 0.02);
+}
+
+.btn--line:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ------------------------------------------------------------------
+   Header (solid colour, no backdrop blur: blur is costly on low-end GPUs)
+   ------------------------------------------------------------------ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(7 13 24 / 0.92);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Reading progress: a hairline under the header that fills as the page
+   scrolls. Pure CSS on the compositor; absent in browsers without scroll
+   timelines. */
+.header__progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .header__progress {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--signal), var(--marigold));
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 68px;
+}
+
+.header__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 17px/1 var(--ff-display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(140deg, var(--marigold), #e7962a);
+  color: #0b1220;
+  font: 800 14px/1 var(--ff-display);
+  letter-spacing: 0.02em;
+}
+
+.header__nav {
+  margin-left: auto;
+}
+
+.header__nav ul {
+  display: flex;
+  gap: 4px;
+}
+
+.header__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.header__nav a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu {
+  display: none;
+  position: relative;
+}
+
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu[open] summary {
+  border-color: var(--marigold);
+  color: var(--marigold);
+}
+
+.menu__panel {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(260px, calc(100vw - 40px));
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.7);
+}
+
+.menu__panel a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu__panel a:hover {
+  background: var(--surface-2);
+}
+
+/* ------------------------------------------------------------------
+   Hero
+   ------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(48% 60% at 74% 46%, rgb(94 230 208 / 0.13), transparent 70%),
+    radial-gradient(30% 40% at 72% 50%, rgb(245 185 66 / 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(40px, 6vw, 80px) clamp(24px, 4vw, 56px);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgb(15 26 46 / 0.8);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.status__dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 0 4px rgb(61 220 132 / 0.18);
+}
+
+.hero__name {
+  margin-top: 26px;
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 6.6vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.hero__role {
+  margin-top: 20px;
+  font-family: var(--ff-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.typeline {
+  margin-top: 14px;
+  min-height: 1.6em;
+  color: var(--muted);
+  font: 500 clamp(1.05rem, 1.5vw, 1.2rem) / 1.4 var(--ff-body);
+}
+
+.typeline__word {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.typeline__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  background: var(--signal);
+  animation: caret 1s steps(1) infinite;
+}
+
+.typeline.is-asleep .typeline__caret {
+  animation-play-state: paused;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero__lead {
+  margin-top: 16px;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* Neural network */
+.net {
+  display: grid;
+  gap: 12px;
+}
+
+.net__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.net__poster,
+.net__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.net__canvas {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.net__poster {
+  transition: opacity 700ms ease;
+  stroke-width: 1;
+}
+
+.net__stage.is-ready .net__canvas {
+  opacity: 1;
+}
+
+/* Opening: the live scene appears at once and its nodes fly in to land on
+   the still picture, which lingers underneath as a fading blueprint. */
+.net__stage.is-intro .net__canvas {
+  transition-duration: 250ms;
+}
+
+.net__stage.is-ready.is-intro .net__poster {
+  transition:
+    opacity 1500ms ease-in,
+    visibility 0s 1500ms;
+}
+
+/* Once the live scene has faded in, drop the still picture from rendering. */
+.net__stage.is-ready .net__poster {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms ease,
+    visibility 0s 700ms;
+}
+
+/* The label layer is a little larger than the stage and clips what leaves
+   it, so the moving anchors below can never widen the page. */
+.net__labels {
+  position: absolute;
+  inset: 0 -16px -64px;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Each label rides on a stage-sized anchor that is moved with a transform,
+   so following the 3D scene never causes layout work. */
+.net__anchor {
+  position: absolute;
+  inset: 0 16px 64px;
+  pointer-events: none;
+}
+
+.net__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateX(-50%);
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgb(11 20 36 / 0.85);
+  color: var(--muted);
+  font: 600 13.5px/1 var(--ff-body);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+/* Bigger invisible hit area for touch. */
+.net__label::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.net__label:hover {
+  color: var(--text);
+  border-color: var(--signal);
+}
+
+.net__label.is-active {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: #0b1220;
+}
+
+.net__panel {
+  display: grid;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.net__info {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 260ms ease,
+    transform 260ms var(--ease-out, ease-out),
+    visibility 0s 260ms;
+}
+
+.net__info.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Small status line in the corner of the scene, like a plot annotation. */
+.net__readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  font: 500 11.5px/1 var(--ff-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.net__readout:empty {
+  display: none;
+}
+
+.net__readout::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.net__title::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--marigold);
+  vertical-align: 0.14em;
+}
+
+.net__title {
+  font: 700 1.2rem/1.25 var(--ff-display);
+  letter-spacing: -0.01em;
+}
+
+.net__summary {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.net__tools {
+  margin-top: 10px;
+  color: var(--signal);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+
+/* The hero visual is a size container so the label row can adapt to the
+   space it actually has, not to the window width. */
+.hero__visual {
+  container-type: inline-size;
+}
+
+/* The skill labels sit in one row under the scene, evenly spaced and lined
+   up with the edges of the info panel below. */
+.net__stage {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+}
+
+.net__poster,
+.net__canvas {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+.net__canvas {
+  position: absolute;
+  top: 0;
+}
+
+.net__labels {
+  position: static;
+  overflow: visible;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.net__anchor {
+  display: contents;
+}
+
+.net__label::after {
+  content: none;
+}
+
+.net__label {
+  position: relative;
+  transform: none;
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+/* Wide enough for one line: spread the five labels edge to edge with equal
+   gaps between them. */
+@container (min-width: 520px) {
+  .net__labels {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+}
+
+/* ------------------------------------------------------------------
+   3D building blocks
+   ------------------------------------------------------------------ */
+
+/* Entrances. Only cards, timeline rows and the empty state use .reveal;
+   headings and paragraphs are simply there. In browsers with scroll
+   timelines the entrance is tied to scrolling and runs on the compositor
+   with no JavaScript. Elsewhere effects.ts adds .is-shown once. Either way
+   it finishes within a short, fixed distance so nothing sits half-faded
+   while it is being read. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 180px;
+    }
+
+    .card.reveal {
+      animation-name: reveal-3d;
+    }
+
+    /* Keyboard focus must never land on something still faded out. */
+    .reveal:focus-within {
+      animation: none;
+    }
+  }
+
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 500ms ease,
+      transform 500ms var(--ease-out);
+  }
+
+  .js-reveal .reveal.is-shown,
+  .js-reveal .reveal:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-3d {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(40px) rotateX(14deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tilt cards: effects.ts sets --rx / --ry on [data-tilt] for fine pointers. */
+.card {
+  position: relative;
+}
+
+.card__inner {
+  position: relative;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color 200ms ease;
+}
+
+/* The tilt and the cursor glow exist only where there is a mouse. On touch
+   screens the cards are plain flat boxes: no 3D transform, no extra GPU
+   layers, nothing to keep in memory. */
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    perspective: 900px;
+  }
+
+  .card__inner {
+    transition:
+      transform 400ms var(--ease-out),
+      border-color 200ms ease;
+  }
+
+  .card__inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgb(94 230 208 / 0.1), transparent 45%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+  }
+
+  .card:hover .card__inner {
+    border-color: var(--signal);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 120ms linear,
+      border-color 200ms ease;
+  }
+
+  .card:hover .card__inner::after {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Sections
+   ------------------------------------------------------------------ */
+.section {
+  padding-block: var(--section-space);
+}
+
+.section:not(.section--tinted) + .section:not(.section--tinted) {
+  padding-top: calc(var(--section-space) * 0.35);
+}
+
+.section--tinted {
+  background: var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+
+.section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.section__title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.section__intro {
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  gap: clamp(48px, 6vw, 80px);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.project:nth-child(even) .project__media {
+  order: 2;
+}
+
+.project__media .card__inner {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.project__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project__noimage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 24px;
+  background: radial-gradient(70% 80% at 50% 40%, rgb(94 230 208 / 0.14), transparent 70%);
+  color: var(--marigold);
+  font: 800 clamp(1.6rem, 3vw, 2.4rem)/1 var(--ff-display);
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.project__meta {
+  color: var(--signal);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.project__title {
+  margin-top: 6px;
+  font: 800 clamp(1.7rem, 2.8vw, 2.3rem)/1.05 var(--ff-display);
+  letter-spacing: -0.03em;
+}
+
+.project__summary {
+  margin-top: 14px;
+  font-size: 1.06rem;
+}
+
+.project__facts {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.project__facts dt,
+.case dt,
+.contact__links dt {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.project__facts dd {
+  font-weight: 500;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.project__links:empty {
+  display: none;
+}
+
+.case {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.case summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.case summary::-webkit-details-marker {
+  display: none;
+}
+
+.case summary::after {
+  content: "+";
+  color: var(--marigold);
+  font: 400 26px/1 var(--ff-display);
+}
+
+.case[open] summary::after {
+  content: "–";
+}
+
+.case__body {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.case dd {
+  margin-top: 2px;
+}
+
+/* Empty state with a CSS 3D "build" cube */
+.empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  padding: clamp(28px, 5vw, 56px);
+  border: 1.5px dashed var(--line-2);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(60% 120% at 0% 50%, rgb(94 230 208 / 0.07), transparent 70%), var(--bg-2);
+}
+
+.empty__copy {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.empty__title {
+  font: 800 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--ff-display);
+  letter-spacing: -0.03em;
+}
+
+.empty__text {
+  max-width: 60ch;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.cube {
+  --size: clamp(72px, 9vw, 104px);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) * 0.3);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(38deg);
+  animation: cube-spin 14s linear infinite;
+  animation-play-state: paused;
+}
+
+.is-inview .cube {
+  animation-play-state: running;
+}
+
+.cube__face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgb(94 230 208 / 0.7);
+  background: rgb(94 230 208 / 0.06);
+}
+
+.cube__face--front {
+  transform: translateZ(calc(var(--size) / 2));
+}
+
+.cube__face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
+}
+
+.cube__face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+}
+
+.cube__face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+}
+
+.cube__face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+  background: rgb(245 185 66 / 0.22);
+  border-color: var(--marigold);
+}
+
+.cube__face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+}
+
+@keyframes cube-spin {
+  from {
+    transform: rotateX(-24deg) rotateY(38deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(398deg);
+  }
+}
+
+/* Skills */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skills__card .card__inner {
+  padding: 26px;
+}
+
+.skills__card--ai {
+  grid-column: span 2;
+}
+
+.skills__card--ai .card__inner {
+  border-color: rgb(245 185 66 / 0.45);
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgb(245 185 66 / 0.12), transparent 60%),
+    linear-gradient(180deg, var(--surface-2), var(--surface));
+}
+
+.skills__title {
+  font: 700 1.4rem/1.2 var(--ff-display);
+  letter-spacing: -0.02em;
+}
+
+.skills__card--ai .skills__title {
+  color: var(--marigold);
+}
+
+.skills__summary {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.skills__tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px 24px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.skills__tools li {
+  display: grid;
+  gap: 2px;
+}
+
+.skills__name {
+  font-weight: 600;
+}
+
+.skills__note {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* About */
+/* About: a bento grid. Desktop is three columns:
+     intro  intro  stack
+     auto   goal   stack
+     fact   fact   fact
+   Tablet is two columns and phones one, set in the media queries below. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "intro intro stack"
+    "auto goal stack"
+    "facts facts facts";
+  gap: 16px;
+}
+
+.bento__tile .card__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(22px, 2.6vw, 32px);
+  overflow: hidden;
+}
+
+.bento__tile--intro { grid-area: intro; }
+.bento__tile--stack { grid-area: stack; }
+.bento__tile--auto { grid-area: auto; }
+.bento__tile--goal { grid-area: goal; }
+
+.bento__kicker {
+  color: var(--signal);
+  font: 600 12px/1 var(--ff-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Intro tile: the heading, the lead sentence, and a name badge. A soft
+   marigold glow sits in the corner. */
+.bento__tile--intro .card__inner {
+  justify-content: space-between;
+  min-height: 340px;
+  background:
+    radial-gradient(520px circle at 100% 0%, rgb(245 185 66 / 0.12), transparent 60%),
+    var(--surface);
+}
+
+.bento__title {
+  max-width: 18ch;
+  font: 800 clamp(2rem, 4.2vw, 3.3rem) / 1.02 var(--ff-display);
+  letter-spacing: -0.035em;
+}
+
+.bento__lead {
+  max-width: 52ch;
+  color: var(--text);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.bento__me {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.bento__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bento__avatar--mono {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--marigold);
+  background: var(--bg);
+  color: var(--marigold);
+  font: 800 16px/1 var(--ff-display);
+  box-shadow: 0 0 18px rgb(245 185 66 / 0.3);
+}
+
+.bento__name {
+  font-weight: 600;
+}
+
+.bento__text {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Stack tile: two tilted plates, the interface in front and the system
+   behind it, joined by a wire with light running down it. */
+.layers {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin-block: 4px 8px;
+  perspective: 900px;
+}
+
+.layers__plate {
+  position: relative;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  transform: rotateX(18deg);
+  transform-origin: 50% 100%;
+}
+
+.layers__plate--front {
+  z-index: 1;
+  border-color: rgb(245 185 66 / 0.45);
+  background: linear-gradient(160deg, rgb(245 185 66 / 0.14), var(--surface-2) 70%);
+  box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.8);
+}
+
+.layers__plate--back {
+  border-color: rgb(94 230 208 / 0.4);
+  background: linear-gradient(160deg, rgb(94 230 208 / 0.12), var(--bg) 75%);
+}
+
+.layers__name {
+  display: block;
+  margin-bottom: 10px;
+  font: 700 14px/1 var(--ff-display);
+}
+
+.layers__plate--front .layers__name { color: var(--marigold); }
+.layers__plate--back .layers__name { color: var(--signal); }
+
+.layers__chips,
+.bento__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.layers__chips li,
+.bento__tags li {
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgb(7 13 24 / 0.6);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.layers__wire {
+  position: relative;
+  justify-self: center;
+  width: 2px;
+  height: 34px;
+  overflow: hidden;
+  background: linear-gradient(var(--marigold), var(--signal));
+  opacity: 0.7;
+}
+
+.layers__pulse {
+  position: absolute;
+  left: 0;
+  width: 2px;
+  height: 12px;
+  background: #fff;
+  box-shadow: 0 0 8px #fff;
+  transform: translateY(-14px);
+  animation: wire-run 1.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.layers__pulse--late {
+  animation-delay: -0.9s;
+}
+
+.bento.is-inview .layers__pulse {
+  animation-play-state: running;
+}
+
+@keyframes wire-run {
+  to {
+    transform: translateY(40px);
+  }
+}
+
+/* Automation tile */
+.bento__tags li {
+  border-color: rgb(94 230 208 / 0.35);
+  color: var(--signal);
+}
+
+/* Goal tile: marigold, with a link to the contact form. */
+.bento__tile--goal .card__inner {
+  justify-content: space-between;
+  background:
+    linear-gradient(150deg, rgb(245 185 66 / 0.16), transparent 65%),
+    var(--surface);
+  border-color: rgb(245 185 66 / 0.35);
+}
+
+.bento__goal {
+  font: 600 clamp(1.1rem, 1.6vw, 1.3rem) / 1.4 var(--ff-display);
+  letter-spacing: -0.01em;
+}
+
+.bento__cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--marigold);
+  color: #1a1204;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 200ms var(--ease-out);
+}
+
+.bento__cta:hover {
+  transform: translateX(3px);
+}
+
+/* Facts: a row of small tiles with icons, as many as there are facts. */
+.bento__facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.bento__fact .card__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 18px 20px;
+}
+
+.bento__icon {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgb(94 230 208 / 0.1);
+  color: var(--signal);
+}
+
+.bento__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bento__fact dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bento__fact dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "intro intro"
+      "stack stack"
+      "auto goal"
+      "facts facts";
+  }
+}
+
+@media (max-width: 720px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "stack" "auto" "goal" "facts";
+  }
+
+  .bento__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento__tile--intro .card__inner {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layers__pulse {
+    display: none;
+  }
+}
+
+/* Experience */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 12px 48px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 36px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--signal);
+  box-shadow: 0 0 12px rgb(94 230 208 / 0.6);
+}
+
+/* The latest entry (at the bottom) gets the marigold bullet. */
+.timeline__item:last-child::before {
+  border-color: var(--marigold);
+  box-shadow: 0 0 12px rgb(245 185 66 / 0.6);
+}
+
+/* The line: each entry draws the piece from its own bullet's centre down to
+   the next entry's bullet's centre, so the line starts exactly at the first
+   bullet and ends exactly at the last one. The bullet sits above its own
+   piece, and the next entry (painted later) covers the bottom end. */
+.timeline__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 42px;
+  height: 100%;
+  width: 2px;
+  background: var(--signal);
+  opacity: 0.55;
+}
+
+.timeline__item:nth-last-child(2)::after {
+  background: linear-gradient(var(--signal), var(--marigold));
+  opacity: 0.8;
+}
+
+.timeline__item::before {
+  z-index: 1;
+}
+
+.timeline__period {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.timeline__title {
+  font: 700 clamp(1.4rem, 2.2vw, 1.75rem)/1.15 var(--ff-display);
+  letter-spacing: -0.02em;
+}
+
+.timeline__org {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.timeline__summary {
+  margin-top: 12px;
+  max-width: 66ch;
+}
+
+.timeline__points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px 28px;
+  margin-top: 16px;
+}
+
+.timeline__points li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.timeline__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--marigold);
+}
+
+/* Process pipeline. Each card (from the second on) carries the line that
+   links its circle to the previous card's circle. The line is inside the
+   card and comes before the number, so it is drawn over the card and under
+   the circle, whatever the card is doing (tilt, entrance animation). */
+.pipeline {
+  position: relative;
+  --gap: 14px;
+  --pad: 20px;
+  --node: 40px;
+}
+
+.pipeline__list {
+  position: relative;
+  display: grid;
+  /* One column per step; --count is set from the number of steps. */
+  grid-template-columns: repeat(var(--count, 6), minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline__step .card__inner {
+  padding: 22px var(--pad) 24px;
+}
+
+/* From the previous circle's right edge to this circle's left edge. It stops
+   at both circles rather than running to their centres, because the next
+   card is painted after this one: a line reaching into the previous circle
+   would be drawn on top of it. Centre to centre is the card width plus the
+   gap plus both borders; edge to edge is that minus one circle. */
+.pipeline__link {
+  position: absolute;
+  top: calc(22px + var(--node) / 2 - 1px);
+  right: calc(100% - var(--pad));
+  width: calc(100% + var(--gap) + 2px - var(--node));
+  height: 2px;
+  overflow: hidden;
+  background: rgb(94 230 208 / 0.35);
+  pointer-events: none;
+}
+
+/* A short light runs along each link in turn, 1 -> 2 -> 3 ..., only while
+   the section is on screen. */
+.pipeline__pulse {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, var(--signal), var(--marigold), transparent);
+  transform: translateX(-100%);
+  animation: pulse-run 3s linear infinite;
+  animation-delay: calc(var(--i) * 0.5s - 0.5s);
+  animation-play-state: paused;
+}
+
+.pipeline.is-inview .pipeline__pulse {
+  animation-play-state: running;
+}
+
+@keyframes pulse-run {
+  0% {
+    transform: translateX(-100%);
+  }
+  16.6%,
+  100% {
+    transform: translateX(230%);
+  }
+}
+
+.pipeline__number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  border: 2px solid var(--signal);
+  background: var(--bg);
+  color: var(--signal);
+  font: 800 16px/1 var(--ff-display);
+  box-shadow: 0 0 16px rgb(94 230 208 / 0.35);
+}
+
+.pipeline__title {
+  margin-top: 18px;
+  font: 700 1.25rem/1.2 var(--ff-display);
+  letter-spacing: -0.02em;
+}
+
+.pipeline__body {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------
+   Contact
+   ------------------------------------------------------------------ */
+.contact {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--bg) 0%, #081325 100%);
+}
+
+/* Perspective grid floor. A small, flat, clipped box holds one tilted plane;
+   only that plane's transform animates, and only while the section is on
+   screen. The fade toward the horizon is a plain gradient on top (no mask),
+   so the browser never has to build large offscreen surfaces for it. */
+.contact__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(46%, 340px);
+  z-index: -1;
+  overflow: hidden;
+  contain: strict;
+  perspective: 520px;
+  pointer-events: none;
+}
+
+.contact__floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(8 16 31 / 0) 0%, #08101f 92%);
+}
+
+.contact__grid {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 150%;
+  transform-origin: 50% 100%;
+  transform: rotateX(64deg);
+  background-image:
+    linear-gradient(rgb(245 185 66 / 0.42) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgb(94 230 208 / 0.42) 1.5px, transparent 1.5px);
+  background-size: 64px 64px;
+  animation: grid-move 4s linear infinite;
+  animation-play-state: paused;
+}
+
+.contact.is-inview .contact__grid {
+  animation-play-state: running;
+}
+
+@keyframes grid-move {
+  to {
+    transform: rotateX(64deg) translateY(64px);
+  }
+}
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.contact__title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.contact__text {
+  margin-top: 20px;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.contact__links {
+  display: grid;
+  margin-top: 36px;
+  border-top: 1px solid var(--line-2);
+}
+
+.contact__links > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.contact__links a {
+  font-weight: 600;
+  text-decoration-color: var(--marigold);
+  text-underline-offset: 4px;
+}
+
+.contact__links a:hover {
+  color: var(--marigold);
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 36px);
+  background: rgb(15 26 46 / 0.94);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.4 var(--ff-body);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 132px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--marigold);
+  box-shadow: 0 0 0 3px rgb(245 185 66 / 0.25);
+}
+
+.field.is-invalid input,
+.field.is-invalid select,
+.field.is-invalid textarea {
+  border-color: var(--danger);
+}
+
+.field__error {
+  color: #ffb3a8;
+  font-size: 14.5px;
+}
+
+.form__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.form__hint {
+  flex: 1 1 220px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.form__notice {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border-left: 4px solid var(--marigold);
+  font-size: 15.5px;
+}
+
+.form__notice.is-invalid {
+  border-left-color: var(--danger);
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------------ */
+.footer {
+  background: #050a13;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .header__nav {
+    display: none;
+  }
+
+  .header__actions {
+    margin-left: auto;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  /* Three per row: the links would have to jump rows, so they go. */
+  .pipeline__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pipeline__link {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__visual {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  .section__head,
+  .contact__inner,
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project:nth-child(even) .project__media {
+    order: 0;
+  }
+
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .header__name {
+    font-size: 16px;
+    gap: 10px;
+  }
+
+  .header__actions .btn {
+    display: none;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+
+
+  .skills,
+  .form__row,
+  .timeline__item,
+  .pipeline__list,
+  .empty {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills__card--ai {
+    grid-column: auto;
+  }
+
+  .empty .cube {
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

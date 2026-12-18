@@ -1,0 +1,106 @@
+---
+import { profile } from "@/data/profile"
+import { story } from "@/data/story"
+
+const { lead, stackText, automationText, goalText } = story
+---
+
+<section id="about" class="section section--tinted" aria-labelledby="about-title">
+  <div class="shell">
+    <!-- Bento grid: one large intro tile, a tall diagram of the two layers
+         Martin works in, then smaller tiles for automation, the goal and the
+         facts. Every word comes from src/data/story.ts. -->
+    <div class="bento" data-inview>
+      <article class="card bento__tile bento__tile--intro reveal" data-tilt>
+        <div class="card__inner">
+          <span class="bento__kicker">About</span>
+          <h2 id="about-title" class="bento__title">{story.title}</h2>
+          <p class="bento__lead">{lead}</p>
+          <div class="bento__me">
+            {
+              profile.portrait ? (
+                <img
+                  class="bento__avatar"
+                  src={profile.portrait}
+                  alt={`Portrait of ${profile.name}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="bento__avatar bento__avatar--mono" aria-hidden="true">
+                  MT
+                </span>
+              )
+            }
+            <span class="bento__name">{profile.name}</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card bento__tile bento__tile--stack reveal" data-tilt>
+        <div class="card__inner">
+          <span class="bento__kicker">Where the work lives</span>
+          <div class="layers" aria-hidden="true">
+            <div class="layers__plate layers__plate--front">
+              <span class="layers__name">The interface</span>
+              <ul class="layers__chips">
+                {story.interfaceTools.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+            <div class="layers__wire">
+              <span class="layers__pulse" />
+              <span class="layers__pulse layers__pulse--late" />
+            </div>
+            <div class="layers__plate layers__plate--back">
+              <span class="layers__name">The system behind it</span>
+              <ul class="layers__chips">
+                {story.systemTools.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+          <p class="bento__text">{stackText}</p>
+        </div>
+      </article>
+
+      <article class="card bento__tile bento__tile--auto reveal" data-tilt>
+        <div class="card__inner">
+          <span class="bento__kicker">When a process repeats</span>
+          <ul class="bento__tags">
+            {story.automation.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="bento__text">{automationText}</p>
+        </div>
+      </article>
+
+      <article class="card bento__tile bento__tile--goal reveal" data-tilt>
+        <div class="card__inner">
+          <span class="bento__kicker">What I'm looking for</span>
+          <p class="bento__goal">{goalText}</p>
+          <a class="bento__cta" href="#contact">
+            Get in touch <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <dl class="bento__facts">
+        {
+          story.facts.map((fact) => (
+            <div class="card bento__tile bento__fact reveal" data-tilt>
+              <div class="card__inner">
+                <span class="bento__icon" aria-hidden="true">
+                  {fact.label === "Based in" ? (
+                    <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></svg>
+                  )}
+                </span>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

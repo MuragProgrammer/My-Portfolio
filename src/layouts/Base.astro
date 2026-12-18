@@ -1,0 +1,47 @@
+---
+import "@fontsource-variable/bricolage-grotesque/wght.css"
+import "@fontsource-variable/ibm-plex-sans/wght.css"
+import "@/styles/global.css"
+import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url"
+import bodyFont from "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url"
+import { profile } from "@/data/profile"
+import { stack } from "@/data/stack"
+
+const title = `${profile.name}, ${profile.role.toLowerCase()}`
+const description = profile.seoDescription
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  address: { "@type": "PostalAddress", addressLocality: "Cebu", addressCountry: "PH" },
+  knowsAbout: stack.flatMap((layer) => layer.tools.map((tool) => tool.name)),
+  sameAs: [profile.linkedin, profile.github].filter(Boolean),
+}
+const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content="#070d18" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
+    <script type="application/ld+json" set:html={personJson} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,108 @@
+---
+import { profile } from "@/data/profile"
+import { projects } from "@/data/projects"
+import { sections } from "@/data/site"
+
+const ordered = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured))
+const caseParts = (project: (typeof projects)[number]) =>
+  [
+    { label: "The problem", text: project.challenge },
+    { label: "What I built", text: project.solution },
+    { label: "The result", text: project.outcome },
+  ].filter((part) => part.text)
+---
+
+<section id="projects" class="section shell" aria-labelledby="projects-title">
+  <div class="section__head">
+    <h2 id="projects-title" class="section__title">Projects</h2>
+    <p class="section__intro">{sections.projectsIntro}</p>
+  </div>
+
+  {
+    ordered.length > 0 ? (
+      <div class="projects">
+        {ordered.map((project) => (
+          <article class="project reveal">
+            <div class="project__media card" data-tilt>
+              <div class="card__inner">
+                {project.image ? (
+                  <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" />
+                ) : (
+                  <div class="project__noimage" aria-hidden="true">
+                    {project.title}
+                  </div>
+                )}
+              </div>
+            </div>
+            <div class="project__text">
+              <p class="project__meta">
+                {project.category}, {project.year}
+              </p>
+              <h3 class="project__title">{project.title}</h3>
+              <p class="project__summary">{project.summary}</p>
+              <dl class="project__facts">
+                <div>
+                  <dt>My role</dt>
+                  <dd>{project.role}</dd>
+                </div>
+                <div>
+                  <dt>Built with</dt>
+                  <dd>{project.technologies.join(", ")}</dd>
+                </div>
+              </dl>
+              <div class="project__links">
+                {project.liveUrl && (
+                  <a href={project.liveUrl} class="btn btn--solid btn--small" target="_blank" rel="noreferrer">
+                    Live demo
+                  </a>
+                )}
+                {project.repositoryUrl && (
+                  <a href={project.repositoryUrl} class="btn btn--line btn--small" target="_blank" rel="noreferrer">
+                    Source code
+                  </a>
+                )}
+              </div>
+              {caseParts(project).length > 0 && (
+                <details class="case">
+                  <summary>Read the case study</summary>
+                  <dl class="case__body">
+                    {caseParts(project).map((part) => (
+                      <div>
+                        <dt>{part.label}</dt>
+                        <dd>{part.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="empty reveal" data-inview>
+        <div class="cube" aria-hidden="true">
+          <span class="cube__face cube__face--front" />
+          <span class="cube__face cube__face--back" />
+          <span class="cube__face cube__face--right" />
+          <span class="cube__face cube__face--left" />
+          <span class="cube__face cube__face--top" />
+          <span class="cube__face cube__face--bottom" />
+        </div>
+        <div class="empty__copy">
+          <p class="empty__title">{sections.emptyTitle}</p>
+          <p class="empty__text">{sections.emptyText}</p>
+          {profile.github ? (
+            <a href={profile.github} class="btn btn--line" target="_blank" rel="noreferrer">
+              Browse my code on GitHub
+            </a>
+          ) : (
+            <a href="#contact" class="btn btn--line">
+              Ask me about my work
+            </a>
+          )}
+        </div>
+      </div>
+    )
+  }
+</section>

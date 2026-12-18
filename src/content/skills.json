@@ -1,0 +1,136 @@
+{
+  "groups": [
+    {
+      "id": "interface",
+      "title": "Interface",
+      "short": "Interface",
+      "summary": "Interfaces built as production applications, not static mockups.",
+      "tools": [
+        {
+          "name": "Next.js",
+          "note": "App Router sites and product interfaces."
+        },
+        {
+          "name": "React",
+          "note": "Component-based interface structure."
+        },
+        {
+          "name": "TypeScript",
+          "note": "Typed application code."
+        },
+        {
+          "name": "JavaScript",
+          "note": "Browser behavior and client integrations."
+        },
+        {
+          "name": "Tailwind CSS",
+          "note": "Styling system for shipped interfaces."
+        },
+        {
+          "name": "HTML and CSS",
+          "note": "Semantic structure, layout, responsive detail."
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend and APIs",
+      "short": "Backend",
+      "summary": "Application logic, request handling, and the APIs a product needs.",
+      "tools": [
+        {
+          "name": "PHP",
+          "note": "Server-side application code."
+        },
+        {
+          "name": "Laravel",
+          "note": "Full-stack PHP applications and Blade views."
+        },
+        {
+          "name": "Node.js",
+          "note": "JavaScript services behind a product."
+        },
+        {
+          "name": "Express.js",
+          "note": "HTTP APIs and request workflows."
+        },
+        {
+          "name": "REST APIs",
+          "note": "Integrations between an interface and a service."
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "AI and automation",
+      "short": "AI",
+      "summary": "Chatbots, language-model features, and workflows that should not stay manual. The core of what I build.",
+      "tools": [
+        {
+          "name": "AI chatbots",
+          "note": "Conversational tools with a defined job."
+        },
+        {
+          "name": "LLM-powered apps",
+          "note": "Features that call a language model."
+        },
+        {
+          "name": "API integrations",
+          "note": "Connecting a product to another service."
+        },
+        {
+          "name": "Workflow automation",
+          "note": "Replacing a repeated manual process."
+        },
+        {
+          "name": "Automation design",
+          "note": "Deciding what should be automated and what should stay human."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data",
+      "short": "Data",
+      "summary": "The data layer under the enrollment, product, and content work.",
+      "tools": [
+        {
+          "name": "MySQL",
+          "note": "Relational data for application workflows."
+        },
+        {
+          "name": "PostgreSQL",
+          "note": "Relational data for application backends."
+        },
+        {
+          "name": "Supabase",
+          "note": "Postgres-backed product features."
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": "Hardware and network",
+      "short": "Hardware",
+      "summary": "Hands-on support work from the DOH internship, plus the tools every build runs on.",
+      "tools": [
+        {
+          "name": "Git and GitHub",
+          "note": "Source control for application work."
+        },
+        {
+          "name": "Windows",
+          "note": "Installation and troubleshooting."
+        },
+        {
+          "name": "Networking",
+          "note": "LAN setup and cable management."
+        },
+        {
+          "name": "Hardware",
+          "note": "PC, printer, and CCTV installation and upkeep."
+        }
+      ]
+    }
+  ]
+}

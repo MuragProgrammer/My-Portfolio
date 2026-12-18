@@ -1,0 +1,36 @@
+---
+import { processSteps } from "@/data/process"
+import { sections } from "@/data/site"
+---
+
+<section id="process" class="section shell" aria-labelledby="process-title">
+  <div class="section__head">
+    <h2 id="process-title" class="section__title">How I work</h2>
+    <p class="section__intro">{sections.processIntro}</p>
+  </div>
+  <div class="pipeline" data-inview>
+    <ol class="pipeline__list" style={`--count:${processSteps.length}`}>
+      {
+        processSteps.map((step, index) => (
+          <li class="card pipeline__step reveal" data-tilt style={`--i:${index}`}>
+            <div class="card__inner">
+              {/* The link to the previous step's circle. It lives inside the
+                  card, before the number, so it is drawn on top of the card
+                  but underneath the number's circle. */}
+              {index > 0 && (
+                <span class="pipeline__link" aria-hidden="true">
+                  <span class="pipeline__pulse" />
+                </span>
+              )}
+              <span class="pipeline__number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3 class="pipeline__title">{step.title}</h3>
+              <p class="pipeline__body">{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import Base from "@/layouts/Base.astro"
+import About from "@/components/About.astro"
+import Contact from "@/components/Contact.astro"
+import Experience from "@/components/Experience.astro"
+import Footer from "@/components/Footer.astro"
+import Header from "@/components/Header.astro"
+import Hero from "@/components/Hero.astro"
+import Process from "@/components/Process.astro"
+import Projects from "@/components/Projects.astro"
+import Skills from "@/components/Skills.astro"
+---
+
+<Base>
+  <Header />
+  <main id="content">
+    <Hero />
+    <Projects />
+    <Skills />
+    <About />
+    <Experience />
+    <Process />
+    <Contact />
+  </main>
+  <Footer />
+  <script>
+    import "@/scripts/effects"
+    import "@/scripts/hero"
+    import "@/scripts/typeline"
+    import "@/scripts/contact"
+  </script>
+</Base>

@@ -1,0 +1,30 @@
+---
+import type { PosterData } from "@/lib/poster"
+
+interface Props {
+  data: PosterData
+}
+const { data } = Astro.props
+const groups = [
+  { dots: data.cool, color: "#5ee6d0", core: "#d9fff8" },
+  { dots: data.hot, color: "#f5b942", core: "#fff3d6" },
+]
+---
+
+<svg class="net__poster" viewBox={`0 0 ${data.width} ${data.height}`} aria-hidden="true" focusable="false">
+  <path d={data.lines.cool} fill="none" stroke="#5ee6d0" stroke-opacity=".12"></path>
+  <path d={data.lines.hot} fill="none" stroke="#f5b942" stroke-opacity=".36"></path>
+  {
+    groups.map((group) => (
+      <g stroke-linecap="round" fill="none">
+        {group.dots.map((dots) => (
+          <>
+            <path d={dots.d} stroke={group.color} stroke-opacity=".14" stroke-width={dots.r * 2} />
+            <path d={dots.d} stroke={group.color} stroke-opacity=".5" stroke-width={dots.r} />
+            <path d={dots.d} stroke={group.core} stroke-width={Math.max(2, Math.round(dots.r * 0.42))} />
+          </>
+        ))}
+      </g>
+    ))
+  }
+</svg>
